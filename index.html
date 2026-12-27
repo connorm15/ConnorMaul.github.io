@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connor Maul – Aerospace engineering portfolio</title>
+<meta name="description" content="Portfolio of Connor Maul, an aerospace engineering student at UT Austin: student rocketry composite work, design-build and maker projects, coursework, and skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --paper: #eef1f3;
+    --panel: #e3e8ec;
+    --ink: #14233a;
+    --ink-soft: #3d4d63;
+    --rule: #14233a;
+    --rule-soft: #b7c1cc;
+    --signal: #c2410c;
+    --signal-text: #a3360a;
+    --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1828;
+      --panel: #16243a;
+      --ink: #e7edf3;
+      --ink-soft: #aab8c8;
+      --rule: #6f86a3;
+      --rule-soft: #2a3b55;
+      --signal: #f08a4b;
+      --signal-text: #f59a62;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e1828;
+    --panel: #16243a;
+    --ink: #e7edf3;
+    --ink-soft: #aab8c8;
+    --rule: #6f86a3;
+    --rule-soft: #2a3b55;
+    --signal: #f08a4b;
+    --signal-text: #f59a62;
+    color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--signal-text); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .sheet {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; margin: 0; }
+
+  /* Navigation */
+  .nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 0.5rem 0 1.25rem; font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+  .nav a { color: var(--ink); text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+  .nav a:hover { border-bottom-color: var(--signal); }
+
+  /* Hero: title block + drawing */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border: 2px solid var(--rule); }
+  .hero-main { padding: 2rem 2rem 1.5rem; border-right: 2px solid var(--rule); display: flex; flex-direction: column; }
+  .hero-photo { margin: 0; display: flex; flex-direction: column; background: var(--panel); min-height: 0; }
+  .hero-photo img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 60%; }
+  .hero-photo figcaption { padding: 0.5rem 0.9rem; font-size: 0.88rem; color: var(--ink-soft); border-top: 2px solid var(--rule); }
+  .hero h1 { font-size: clamp(3.4rem, 9vw, 6.6rem); font-weight: 700; letter-spacing: -0.01em; }
+  .hero .lede { font-size: 1.3rem; max-width: 40ch; margin: 1rem 0 1.75rem; color: var(--ink-soft); }
+  .titleblock { margin: auto 0 0; display: grid; grid-template-columns: 8.5rem 1fr; border-top: 2px solid var(--rule); font-size: 0.98rem; }
+  .titleblock dt, .titleblock dd { margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .titleblock dt { font-family: var(--display); font-size: 1.1rem; font-weight: 500; color: var(--ink-soft); padding-right: 0.75rem; }
+  .titleblock dd:last-of-type, .titleblock dt:nth-last-of-type(1) { border-bottom: none; }
+
+  /* Sections */
+  section { padding-top: 3.5rem; }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 2px solid var(--rule); padding-bottom: 0.4rem; margin-bottom: 1.5rem; }
+  .sec-head h2 { font-size: 2.3rem; }
+  .sec-head p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* Rocketry feature */
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .feature p { margin: 0 0 1rem; max-width: 62ch; }
+  .feature h3 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+  .status { border-left: 4px solid var(--signal); padding: 0.1rem 0 0.1rem 1rem; margin: 1.25rem 0 0; font-size: 1rem; }
+  .status strong { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
+
+  /* Ruled rows (revision-table style) */
+  .rows { border-top: 1px solid var(--rule-soft); }
+  .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .row .when { font-family: var(--display); font-size: 1.15rem; font-weight: 500; color: var(--ink-soft); }
+  .row h3 { font-size: 1.55rem; margin-bottom: 0.4rem; }
+  .row ul { margin: 0; padding-left: 1.15rem; max-width: 68ch; }
+  .row li { margin-bottom: 0.3rem; }
+
+  /* Coursework + skills */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
+  .two h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .plain li span:last-child { color: var(--ink-soft); white-space: nowrap; }
+  .skills { margin: 0; display: grid; grid-template-columns: 9rem 1fr; }
+  .skills dt, .skills dd { margin: 0; padding: 0.5rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .skills dt { font-family: var(--display); font-size: 1.1rem; font-weight: 500; color: var(--ink-soft); }
+  .note { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.75rem; }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 210px)); gap: 0.75rem; margin-top: 1rem; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img, .shots video { display: block; width: 100%; height: auto; border: 1px solid var(--rule-soft); background: var(--panel); }
+  .shots figcaption { font-size: 0.85rem; line-height: 1.35; color: var(--ink-soft); margin-top: 0.3rem; }
+  .shots.wide { margin-top: 2rem; }
+  .resume-link { font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+  footer { margin-top: 4rem; border: 2px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; }
+  footer h2 { font-size: 2rem; }
+  footer p { margin: 0.25rem 0 0; color: var(--ink-soft); }
+  footer .mail { font-family: var(--display); font-size: 1.5rem; font-weight: 500; overflow-wrap: anywhere; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-main { padding: 1.5rem 1.25rem 1.25rem; border-right: none; border-bottom: 2px solid var(--rule); }
+    .hero-photo img { flex: none; aspect-ratio: 4 / 5; max-height: 560px; }
+    .feature, .two { grid-template-columns: 1fr; gap: 1.5rem; }
+    .row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .titleblock { grid-template-columns: 7rem 1fr; }
+    .sec-head { flex-direction: column; gap: 0.2rem; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#rocketry">Rocketry</a>
+    <a href="#projects">Projects</a>
+    <a href="#coursework">Coursework</a>
+    <a href="#skills">Skills</a>
+    <a href="#involvement">Leadership</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-main">
+      <h1>Connor Maul</h1>
+      <p class="lede">Aerospace engineering student building composite flight hardware for a two-stage competition rocket.</p>
+      <dl class="titleblock">
+        <dt>University</dt><dd>The University of Texas at Austin, Cockrell School of Engineering</dd>
+        <dt>Degree</dt><dd>B.S. Aerospace Engineering, expected May 2029</dd>
+        <dt>GPA</dt><dd>3.82 / 4.00 through Fall 2026</dd>
+        <dt>Looking for</dt><dd>A summer 2027 internship in aerospace or mechanical engineering</dd>
+        <dt>Resume</dt><dd><a href="Connor_Maul_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></dd>
+        <dt>Contact</dt><dd><a href="mailto:csm3665@eid.utexas.edu">csm3665@eid.utexas.edu</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/connor-maul-a22b972b3/" target="_blank" rel="noopener">linkedin.com/in/connor-maul-a22b972b3</a></dd>
+      </dl>
+    </div>
+    <figure class="hero-photo">
+      <img src="images/hero-starship.jpg" alt="Connor Maul in a Texas shirt with a camera, standing in front of a Starship vehicle on its launch tower" width="900" height="1170">
+      <figcaption>On a trip to photograph Starship.</figcaption>
+    </figure>
+  </header>
+
+  <section id="rocketry">
+    <div class="sec-head">
+      <h2>Longhorn Rocketry Association</h2>
+      <p>Flight Hardware Engineer, Sep 2026 to present</p>
+    </div>
+    <div class="feature">
+      <div>
+        <p>I’m on the 40-person flight hardware sub-team of a 180-member student organization building a two-stage high-power rocket for the Intercollegiate Rocket Engineering Competition (IREC). I fabricate fiberglass composite structures with wet layup and vacuum bagging, and I machine and finish parts with drill presses, belt sanders and chop saws.</p>
+        <p>At the final general meeting of the semester, I gave the flight hardware sub-team’s progress presentation to all of the organization, together with four other sub-team members.</p>
+        <p class="status"><strong>Where this stands.</strong> Manufacturing started this fall. I’m preparing for structural testing of composite components; none has been done yet.</p>
+      </div>
+      <div>
+        <h3>Layup test sections</h3>
+        <p>Helped fabricate four fiberglass lower-stage test sections that compare three layup processes. Prepared peel ply, breather layers and vacuum bags, and applied carbon fiber overlays to plywood fins on the test articles.</p>
+        <h3>Competition rocket</h3>
+        <p>Started fabrication by cutting fiberglass tubes to length and sanding the ends level for interstage attachment. More fabrication is planned for next semester.</p>
+        <h3>Research team L1 rocket</h3>
+        <p>Helped build an L1 rocket for the advanced research team over Thanksgiving break, used to test designs including an air brake for the competition rocket. Mixed epoxy (resin, hardener, flocked cotton) and bonded laser-cut plywood fins using a 3D-printed jig.</p>
+      </div>
+    </div>
+    <div class="shots wide"><figure><img src="images/lra-epoxy-fillets.jpg" alt="Fiberglass test article with plywood fins and finished epoxy fillets, taped for curing" width="619" height="1100" loading="lazy"><figcaption>Test article with epoxy fillets completed</figcaption></figure><figure><img src="images/lra-carbon-layup.jpg" alt="Fiberglass test article with carbon fiber overlaid on its plywood fins" width="619" height="1100" loading="lazy"><figcaption>Carbon fiber overlays on the fins after wet layup</figcaption></figure><figure><img src="images/lra-l1-fins.jpg" alt="L1 rocket body with four plywood fins bonded on, beside a cup of mixed epoxy and a 3D-printed fin jig" width="619" height="1100" loading="lazy"><figcaption>Bonding fins to the L1 rocket for the advanced research team</figcaption></figure></div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Design teams, maker work and coursework builds</p>
+    </div>
+    <div class="rows">
+      <article class="row">
+        <div class="when">Fall 2025</div>
+        <div>
+          <h3>Design Build Vertical Flight: frame design</h3>
+          <ul>
+            <li>Contributed to early layout concepts for a VTOL aircraft frame, for the Vertical Flight Society design competition.</li>
+            <li>Learned Fusion 360 to model frame geometry as part of a student design team.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Spring 2026</div>
+        <div>
+          <h3>Electric guitar build</h3>
+          <ul>
+            <li>Researched and compared components to assemble a Stratocaster-style, HSS guitar for about $500, roughly $200 less than the closest comparable Fender.</li>
+            <li>Soldered the wiring for the pickups, potentiometers and selector switch, and installed the tuners, bridge, tremolo claw and pickguard.</li>
+            <li>Diagnosed grounding noise, traced it to a poor connection at the tremolo claw, and fixed it by filing off the coating and re-soldering.</li>
+            <li>Modified pickguard cutouts with a Dremel and files so the pickups and bridge fit, and built up an undersized tuner bushing with a thin layer of adhesive.</li>
+            <li>Completed the full setup and intonation using soldering irons, calipers, drills and center punches.</li>
+          </ul>
+          <div class="shots"><figure><img src="images/guitar-parts.jpg" alt="Light blue guitar body with white pickguard and a neck laid out on packing material" width="619" height="1100" loading="lazy"><figcaption>Base hardware: body and neck before assembly</figcaption></figure><figure><img src="images/guitar-wiring.jpg" alt="Pickguard on a work mat with potentiometers, capacitors, selector switch and pickups wired together" width="640" height="841" loading="lazy"><figcaption>Soldering the pickguard electronics</figcaption></figure><figure><img src="images/guitar-installed.jpg" alt="Guitar body with the wired pickguard and pickups installed, next to the neck" width="619" height="1100" loading="lazy"><figcaption>Electronics installed in the body</figcaption></figure><figure><img src="images/guitar-finished.jpg" alt="Finished light blue electric guitar standing on a stand, fully strung" width="619" height="1100" loading="lazy"><figcaption>The finished build</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Fall 2025 to Spring 2026</div>
+        <div>
+          <h3>Texas Inventionworks makerspace</h3>
+          <ul>
+            <li>3D printed in PETG and PLA on Bambu Lab P1P printers, adjusting settings such as wall layer count to make a vase watertight and to fit the 5-hour print limit.</li>
+            <li>Designed and laser cut ornaments in Trotec Ruby on Trotec Speedy 300 and 400 machines.</li>
+            <li>Completed E1 soldering training: through-hole soldering and desoldering, flux, temperature and tip selection, and use of a solder sucker and wick.</li>
+          </ul>
+          <div class="shots"><figure><img src="images/tiw-learning-3d-printing.jpg" alt="A Bambu Lab 3D printer printing small purple flat shapes" width="619" height="1100" loading="lazy"><figcaption>Learning 3D printing</figcaption></figure><figure><img src="images/tiw-roses.jpg" alt="Three 3D printed pink roses in a 3D printed honeycomb-pattern vase" width="619" height="1100" loading="lazy"><figcaption>3D printed roses in a vase</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Fall 2025</div>
+        <div>
+          <h3>Rube Goldberg machine</h3>
+          <ul>
+            <li>Served as informal team lead as the only engineering student on the team for How Things Work (UGS 303).</li>
+            <li>Printed PETG see-saw and funnel components for the chain-reaction machine, reprinting the see-saw after a failed first print.</li>
+            <li>Filed out the funnel outlet so a marble would pass through, completing the final lamp-switch step.</li>
+          </ul>
+          <div class="shots"><figure><img src="images/rube-goldberg-pulley.jpg" alt="A Bambu Lab 3D printer printing a teal pulley with support structures" width="619" height="1100" loading="lazy"><figcaption>Printing a pulley for the Rube Goldberg machine</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Fall 2025</div>
+        <div>
+          <h3>Alternating LED circuit</h3>
+          <ul>
+            <li>Built a simple breadboard circuit that alternates which LED is on, for How Things Work (UGS 303).</li>
+          </ul>
+          <div class="shots"><figure><video controls muted loop playsinline preload="metadata" poster="images/breadboard-poster.jpg" aria-label="Short video of a simple breadboard circuit with two lit LEDs" src="images/breadboard-circuit.mp4"></video><figcaption>Breadboard circuit with two LEDs, short video</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Fall 2025</div>
+        <div>
+          <h3>KiCAD exploration</h3>
+          <ul>
+            <li>Recreated the PCB from soldering training in KiCAD (USB connector, resistor, LED, pushbutton) to learn the software on my own initiative.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">May 2026</div>
+        <div>
+          <h3>Austin light rail proposal</h3>
+          <ul>
+            <li>Completed a month-long engineering communication course (E S 333T) abroad in Florence, Italy.</li>
+            <li>With a team, developed a proposal for an Austin-area light rail solution to reduce traffic and lessen environmental impact, delivered as a written report and a slideshow with an oral presentation.</li>
+            <li>Researched the metrics for the project’s potential CO2 emission and traffic reductions, and how it could be funded.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">2023 to 2024</div>
+        <div>
+          <h3>NASA High School Aerospace Scholars</h3>
+          <ul>
+            <li>Completed a year-long online NASA program of engineering and aerospace modules, research papers on real-world applications, video presentations, and CAD models presented for engineering challenges.</li>
+            <li>Selected for a weeklong “Moonshot” team design competition, developing an Engineering Design Proposal for a lunar lander and surface base presented to a team at NASA’s Johnson Space Center.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="coursework">
+    <div class="sec-head">
+      <h2>Coursework</h2>
+      <p>The University of Texas at Austin</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Enrolled, Spring 2027</h3>
+        <ul class="plain">
+          <li><span>Low-Speed Aerodynamics (ASE 320)</span><span>Enrolled</span></li>
+          <li><span>Low-Speed Aerodynamics Lab (ASE 120K)</span><span>Enrolled</span></li>
+          <li><span>Dynamics (E M 311M)</span><span>Enrolled</span></li>
+          <li><span>Mechanics of Solids (E M 319)</span><span>Enrolled</span></li>
+          <li><span>Engineering Design Graphics (M E 210)</span><span>Enrolled</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Completed</h3>
+        <ul class="plain">
+          <li><span>Statics (E M 306)</span><span>A</span></li>
+          <li><span>Applied Thermodynamics (M E 310T)</span><span>A</span></li>
+          <li><span>Probability I (M 362K)</span><span>A</span></li>
+          <li><span>Advanced Calculus for Applications II (M 427L)</span><span>B+</span></li>
+          <li><span>Engineering Physics I (PHY 303K)</span><span>A-</span></li>
+          <li><span>Differential Equations with Linear Algebra (M 427J)</span><span>B+</span></li>
+          <li><span>Engineering Computation (COE 311K)</span><span>A</span></li>
+          <li><span>Engineering Communication (E S 333T)</span><span>A</span></li>
+          <li><span>Sequences, Series, and Multivariable Calculus (M 408D)</span><span>A</span></li>
+          <li><span>Introduction to Computer Programming (COE 301)</span><span>A</span></li>
+          <li><span>How Things Work (UGS 303)</span><span>A</span></li>
+          <li><span>Differential and Integral Calculus (M 408C)</span><span>Credit by exam</span></li>
+          <li><span>Principles of Chemistry I (CH 301)</span><span>A</span></li>
+        </ul>
+        <p class="note">Engineering Computation covered computationally solving differential equations and linear algebra problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <h2>Skills</h2>
+      <p>Tools I’ve used hands-on</p>
+    </div>
+    <dl class="skills">
+      <dt>Programming</dt><dd>Java, C++, Python</dd>
+      <dt>CAD and electronics</dt><dd>Fusion 360, KiCAD (basic PCB layout), Trotec Ruby</dd>
+      <dt>Fabrication</dt><dd>FDM 3D printing (PETG, PLA), laser cutting, through-hole soldering and desoldering, wet layup and vacuum bagging of fiberglass, drill press, belt sander, chop saw, Dremel, hand tools</dd>
+      <dt>Measurement</dt><dd>Calipers</dd>
+      <dt>Software</dt><dd>Microsoft Office, including Excel</dd>
+    </dl>
+  </section>
+
+  <section id="involvement">
+    <div class="sec-head">
+      <h2>Leadership and involvement</h2>
+      <p>Teams, service and honors</p>
+    </div>
+    <div class="rows">
+      <article class="row">
+        <div class="when">Aug 2026 to present</div>
+        <div>
+          <h3>Resident Assistant, UT University Housing and Dining</h3>
+          <ul>
+            <li>Support 42 residents on the top two floors of Towers A and B in a four-tower residence hall.</li>
+            <li>Plan monthly community events, each built around a central learning goal; planned one event independently and helped run three others.</li>
+            <li>Keep the building running by submitting maintenance requests, staffing the front desk and serving on call. Use Excel for front desk activity logs and for funding request forms when planning events.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Sep 2025 to present</div>
+        <div>
+          <h3>Theta Tau Professional Engineering Fraternity</h3>
+          <ul>
+            <li>Chapter Scribe, Fall 2026: record attendance and minutes at every meeting of a chapter of about 50 active members, condense them into announcements, and maintain the chapter’s Notion workspace.</li>
+            <li>Complete reporting for the national organization and cast the chapter’s vote on national ballots.</li>
+            <li>New Member Committee, Spring 2026, and New Member Scribe, Fall 2025.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">2025 to present</div>
+        <div>
+          <h3>Horns Lens Student Photography Organization</h3>
+          <ul>
+            <li>As workshop leader, present a 30-minute lesson on photography basics, composition and creative techniques to 10 to 20 members each meeting, then lead a hands-on practice session on campus.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">2018 to 2025</div>
+        <div>
+          <h3>Boy Scouts of America, Troop 1077</h3>
+          <ul>
+            <li>Eagle Scout (May 2025): planned, organized and carried out a service project totaling over 80 service hours.</li>
+            <li>Senior Patrol Leader, the highest elected youth position in the troop, and Junior Assistant Scoutmaster.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <div class="when">Honors</div>
+        <div>
+          <ul>
+            <li>National Merit Scholarship recipient and National Merit Finalist, 2025.</li>
+            <li>AP Scholar with Distinction; Service Learning Medal, 2025.</li>
+            <li>NASA Space Camp, June 2024: team received the outstanding team award.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <h2>Let’s talk</h2>
+      <p>I’m looking for a summer 2027 internship in aerospace or mechanical engineering.</p>
+    </div>
+    <div><a class="mail" href="mailto:csm3665@eid.utexas.edu">csm3665@eid.utexas.edu</a><p><a class="resume-link" href="Connor_Maul_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a><a class="resume-link" style="margin-left: 1.5rem" href="https://www.linkedin.com/in/connor-maul-a22b972b3/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+  </footer>
+
+</div>
+</body>
+</html>
